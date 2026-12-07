@@ -1,369 +1,509 @@
 <!DOCTYPE html>
-<html lang="pt-BR" class="scroll-smooth">
+<html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SBMsoftware | Engenharia de Software e Sistemas Web</title>
-    
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800;900&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
-    
-    <!-- Bootstrap Icons -->
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
-    
-    <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>SBMsoftware | Engenharia de Software e Sistemas Web</title>
+<meta name="description" content="Sistemas sob medida, websites de alta performance, UI/UX e automação de processos. SBMsoftware, São Luís/MA.">
+<meta name="theme-color" content="#0A0A0E">
+<meta property="og:title" content="SBMsoftware | Engenharia de software que transforma ideias em inovação">
+<meta property="og:description" content="Sistemas sob medida e websites de alta performance. Monte seu projeto e fale direto no WhatsApp.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%23E11D2E'/><text x='50' y='68' font-size='52' font-weight='800' text-anchor='middle' fill='white' font-family='Arial'>SBM</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0A0A0E;--panel:#13131A;--line:rgba(255,255,255,.09);--red:#E11D2E;--gold:#E5B13A;--ink:#F4F2EE;--mut:#9A9AA6;--ok:#3DDC84}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:5rem}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'DM Sans',sans-serif;line-height:1.55;overflow-x:hidden}
+h1,h2,h3{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;margin:0;line-height:1.02;letter-spacing:-.02em}
+.mono{font-family:'JetBrains Mono',monospace}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.wrap{max-width:1160px;margin:0 auto;padding:0 1.25rem}
+section{padding:6rem 0}
+.eyebrow{font-family:'JetBrains Mono',monospace;font-size:.78rem;color:var(--gold);letter-spacing:.08em;text-transform:uppercase;margin-bottom:1rem;display:block}
+.h2{font-size:clamp(2rem,4.6vw,3.4rem);text-transform:uppercase;margin-bottom:1rem}
+.btn{display:inline-flex;align-items:center;gap:.6rem;padding:.95rem 1.5rem;border-radius:.7rem;font-weight:700;text-transform:uppercase;font-size:.85rem;letter-spacing:.03em;border:0;transition:transform .2s,box-shadow .2s,background .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.red{background:var(--red);color:#fff;box-shadow:0 12px 30px -12px var(--red)}
+.btn.gold{background:var(--gold);color:#17120a}
+.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--ink)}
+
+/* header */
+header{position:fixed;inset:0 0 auto;z-index:50;background:rgba(10,10,14,.78);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+header .wrap{height:4.5rem;display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.logo{font-family:'Bricolage Grotesque';font-weight:800;font-size:1.6rem;letter-spacing:-.03em}
+.logo span{font-weight:500;color:var(--mut);margin-left:.15rem}
+nav{display:flex;gap:1.8rem;font-size:.8rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em}
+nav a{color:var(--mut);transition:color .2s}nav a:hover{color:var(--ink)}
+header .btn{padding:.65rem 1.1rem;font-size:.75rem}
+@media(max-width:820px){nav{display:none}}
+
+/* abertura: a rolagem controla os frames (--p) e os textos (--t1, --t2, --t3) */
+.run{position:relative;height:420vh;--p:0;--t1:1;--t2:0;--t3:0;background:#050507}
+.stick{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#050507}
+.stick canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.scrim{position:absolute;inset:auto 0 0;height:46%;background:linear-gradient(transparent,rgba(5,5,7,.92));opacity:var(--t1);pointer-events:none}
+.t-start{position:absolute;left:0;right:0;bottom:max(2rem,6vh);text-align:center;padding:0 1.2rem;opacity:var(--t1);transform:translateY(calc((1 - var(--t1)) * 24px));pointer-events:none}
+.t-start h1{font-size:clamp(1.15rem,2.5vw,2.1rem);text-transform:uppercase;letter-spacing:.03em;max-width:62rem;margin:0 auto;line-height:1.15;text-shadow:0 4px 24px #000}
+.cue{margin:1.1rem 0 0;color:var(--gold);font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;animation:bob 1.8s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(7px)}}
+.t-mid{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:0 1.2rem;opacity:var(--t2);transform:scale(calc(.94 + var(--t2) * .06));pointer-events:none}
+.t-mid h2{font-size:clamp(2.3rem,8vw,7rem);text-transform:uppercase;text-shadow:0 0 50px rgba(225,29,46,.55),0 6px 30px #000}
+.t-end{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:5rem 1.2rem 2rem;opacity:var(--t3);transform:translateY(calc((1 - var(--t3)) * 36px));pointer-events:none;background:radial-gradient(circle at center,rgba(5,5,7,.55),rgba(5,5,7,.82))}
+.t-end h2{font-size:clamp(2.4rem,8vw,6.4rem);text-transform:uppercase;margin-bottom:1rem;text-shadow:0 6px 40px rgba(0,0,0,.65)}
+.t-end p{color:#f1dcd0;max-width:34rem;margin:0 auto 2rem;font-size:1.1rem;text-shadow:0 2px 14px #000}
+.t-end .cta{display:flex;flex-wrap:wrap;gap:.9rem;justify-content:center}
+.run.fim .t-end{pointer-events:auto}
+@media (max-width:640px){.t-end p{font-size:1rem}}
+
+/* faixa */
+.ribbon{border-block:1px solid var(--line);overflow:hidden;white-space:nowrap;padding:.9rem 0;color:var(--mut);font-family:'JetBrains Mono',monospace;font-size:.82rem;text-transform:uppercase;letter-spacing:.08em}
+.ribbon div{display:inline-block;animation:mq 40s linear infinite}
+.ribbon span{margin:0 1.3rem;color:var(--red)}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* serviços */
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-top:2.5rem}
+@media(max-width:980px){.grid4{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.grid4{grid-template-columns:1fr}}
+.card{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:1.1rem;padding:1.6rem;overflow:hidden;transition:transform .3s,border-color .3s;--x:50%;--y:0%}
+.card::before{content:"";position:absolute;inset:0;background:radial-gradient(260px circle at var(--x) var(--y),rgba(229,177,58,.16),transparent 70%);opacity:0;transition:opacity .3s;pointer-events:none}
+.card:hover{transform:translateY(-5px);border-color:rgba(229,177,58,.45)}.card:hover::before{opacity:1}
+.card .n{font-family:'JetBrains Mono';color:var(--red);font-size:.8rem}
+.card h3{font-size:1.35rem;text-transform:uppercase;margin:2.2rem 0 .7rem}
+.card p{color:var(--mut);font-size:.95rem;margin:0}
+
+/* processo */
+.proc{display:grid;grid-template-columns:.8fr 1.2fr;gap:3rem}
+@media(max-width:860px){.proc{grid-template-columns:1fr}}
+.proc .sticky{position:sticky;top:7rem;align-self:start}
+.proc .sticky p{color:var(--mut);max-width:24rem}
+.tl{list-style:none;margin:0;padding:0 0 0 3.2rem;position:relative;--tp:0}
+.tl::before{content:"";position:absolute;left:1.05rem;top:.5rem;bottom:.5rem;width:2px;background:var(--line)}
+.tl::after{content:"";position:absolute;left:1.05rem;top:.5rem;width:2px;height:calc((100% - 1rem) * var(--tp));background:linear-gradient(var(--gold),var(--red))}
+.tl li{position:relative;padding:0 0 3.2rem;opacity:.35;transition:opacity .4s}
+.tl li:last-child{padding-bottom:0}
+.tl li.on{opacity:1}
+.tl li b{position:absolute;left:-3.2rem;top:0;width:2.1rem;height:2.1rem;border-radius:50%;display:grid;place-items:center;background:var(--bg);border:2px solid var(--line);font-family:'JetBrains Mono';font-size:.8rem;transition:.4s}
+.tl li.on b{background:var(--gold);border-color:var(--gold);color:#17120a;box-shadow:0 0 0 6px rgba(229,177,58,.15)}
+.tl li:last-child.on b{background:var(--red);border-color:var(--red);color:#fff;box-shadow:0 0 0 6px rgba(225,29,46,.2)}
+.tl h3{font-size:1.4rem;text-transform:uppercase;margin-bottom:.3rem}
+.tl p{margin:0;color:var(--mut);font-size:.95rem}
+
+/* projetos */
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;margin-top:2.5rem}
+@media(max-width:900px){.grid3{grid-template-columns:1fr}}
+.proj{display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:1.1rem;overflow:hidden;transition:transform .3s,border-color .3s}
+.proj:hover{transform:translateY(-6px);border-color:rgba(225,29,46,.55)}
+.prev{position:relative;aspect-ratio:16/10;overflow:hidden;background:radial-gradient(circle at 20% 20%,rgba(225,29,46,.22),transparent 55%),linear-gradient(135deg,#181822,#0d0d13);border-bottom:1px solid var(--line)}
+.prev .status{position:absolute;inset:0;display:grid;place-items:center;padding:1.2rem;text-align:center;color:var(--mut);font:.78rem 'JetBrains Mono',monospace}
+.prev iframe{position:relative;z-index:2;width:1280px;height:800px;border:0;transform-origin:0 0;pointer-events:none;opacity:0;transition:opacity .6s;background:#fff}
+.prev iframe.ok{opacity:1}
+.pi{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1.1rem 1.3rem;margin-top:auto}
+.pi b{font-family:'Bricolage Grotesque';text-transform:uppercase;font-size:1.05rem}
+.pi span{color:var(--gold);font-size:.82rem;font-weight:700;white-space:nowrap}
+
+/* montador de projeto */
+.build{display:grid;grid-template-columns:1.15fr .85fr;gap:2rem;margin-top:2.5rem;align-items:start}
+@media(max-width:900px){.build{grid-template-columns:1fr}}
+.step{background:var(--panel);border:1px solid var(--line);border-radius:1.1rem;padding:1.5rem;margin-bottom:1rem}
+.step h3{font-size:1.1rem;text-transform:uppercase;margin-bottom:1rem;display:flex;gap:.7rem;align-items:center}
+.step h3 i{font-style:normal;font-family:'JetBrains Mono';font-size:.75rem;color:#17120a;background:var(--gold);border-radius:.4rem;padding:.15rem .5rem}
+.opts{display:grid;grid-template-columns:repeat(2,1fr);gap:.7rem}
+@media(max-width:520px){.opts{grid-template-columns:1fr}}
+.opt{background:#0E0E14;border:1px solid var(--line);border-radius:.8rem;padding:.9rem 1rem;text-align:left;transition:.2s}
+.opt:hover{border-color:rgba(229,177,58,.5)}
+.opt[aria-pressed=true]{border-color:var(--gold);background:rgba(229,177,58,.1);box-shadow:inset 0 0 0 1px var(--gold)}
+.opt b{display:block;font-size:.95rem}.opt small{color:var(--mut)}
+.chips{display:flex;flex-wrap:wrap;gap:.55rem}
+.chip{background:#0E0E14;border:1px solid var(--line);border-radius:99px;padding:.5rem .95rem;font-size:.88rem;transition:.2s}
+.chip:hover{border-color:rgba(229,177,58,.5)}
+.chip[aria-pressed=true]{background:var(--gold);color:#17120a;border-color:var(--gold);font-weight:700}
+.hint{color:var(--mut);font-size:.9rem;margin:0}
+input.nome{width:100%;background:#0E0E14;border:1px solid var(--line);border-radius:.8rem;padding:.9rem 1rem;color:var(--ink);font:inherit}
+.ticket{position:sticky;top:6rem;background:#0E0E14;border:1px dashed rgba(229,177,58,.5);border-radius:1.1rem;padding:1.6rem}
+.ticket h3{font-size:1.2rem;text-transform:uppercase;margin-bottom:1.2rem}
+.ticket dl{margin:0;font-size:.92rem}
+.ticket dt{font-family:'JetBrains Mono';font-size:.7rem;color:var(--gold);text-transform:uppercase;letter-spacing:.08em;margin-top:1rem}
+.ticket dd{margin:.2rem 0 0;color:var(--ink)}
+.ticket dd.vazio{color:var(--mut)}
+.meter{height:6px;background:var(--line);border-radius:9px;margin:1.2rem 0;overflow:hidden}
+.meter i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--red));transition:width .5s}
+.ticket .actions{display:grid;gap:.6rem;margin:1.4rem 0 .8rem}
+.ticket .btn{width:100%;justify-content:center}
+
+/* rodapé */
+footer{border-top:1px solid var(--line);padding:4rem 0 6rem;color:var(--mut);font-size:.92rem}
+.fgrid{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:2rem}
+@media(max-width:860px){.fgrid{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.fgrid{grid-template-columns:1fr}}
+footer h4{color:var(--ink);font-family:'JetBrains Mono';font-size:.75rem;text-transform:uppercase;letter-spacing:.08em;margin:0 0 1rem}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:.5rem}
+footer a:hover{color:var(--gold)}
+.copy{margin-top:3rem;padding-top:1.5rem;border-top:1px solid var(--line);font-size:.8rem}
+.fab{position:fixed;right:1.2rem;bottom:calc(1.2rem + env(safe-area-inset-bottom,0px));z-index:60;width:3.6rem;height:3.6rem;border-radius:50%;background:#25D366;display:grid;place-items:center;box-shadow:0 14px 34px -8px rgba(37,211,102,.6);transition:transform .2s}
+.fab:hover{transform:scale(1.08)}
+.fab svg{width:1.9rem;height:1.9rem;fill:#fff}
+
+.rv{opacity:0;transform:translateY(26px);transition:opacity .7s,transform .7s}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}.run{height:auto}.stick{position:relative;height:auto;min-height:100svh}.t-start,.t-mid{display:none}.run{--t3:1}.t-end{position:relative;min-height:100svh;pointer-events:auto}}
+</style>
 </head>
 <body>
 
-    <!-- BARRA SUPERIOR DE ACENTO -->
-    <div class="top-accent-bar"></div>
+<header>
+ <div class="wrap">
+  <a href="#home" class="logo">SBM<span>software</span></a>
+  <nav><a href="#home">Home</a><a href="#servicos">Serviços</a><a href="#processo">Processo</a><a href="#projetos">Projetos</a></nav>
+  <a href="#projeto" class="btn red">Solicitar orçamento</a>
+ </div>
+</header>
 
-    <!-- HEADER / NAVBAR -->
-    <header class="navbar">
-        <div class="container nav-container">
-            <a href="#" class="logo" aria-label="SBM software página inicial">
-                <span class="logo-sbm">SBM</span><span class="logo-soft">software</span>
-            </a>
+<main>
+<section class="run" id="home" data-run>
+ <div class="stick">
+  <canvas id="tela" role="img" aria-label="Sequência visual em frames da SBMsoftware controlada pela rolagem"></canvas>
+  <div class="scrim"></div>
 
-            <nav class="nav-links">
-                <a href="#home">HOME</a>
-                <a href="#servicos">SERVIÇOS</a>
-                <a href="#sobre">SOBRE</a>
-                <a href="#projetos">PROJETOS</a>
-                <a href="javascript:void(0)" onclick="abrirModal()" class="btn-top-orcamento">SOLICITAR ORÇAMENTO</a>
-            </nav>
-        </div>
-    </header>
+  <div class="t-start">
+   <h1>Engenharia de software que transforma ideias em inovação.</h1>
+   <p class="cue mono">Role para entrar no projeto ↓</p>
+  </div>
 
-    <!-- HERO SECTION -->
-    <section class="hero-section" id="home">
-        <div class="container hero-grid">
-            <div class="hero-text">
-                <h1>ENGENHARIA DE SOFTWARE QUE TRANSFORMA IDEIAS EM INOVAÇÃO.</h1>
-                <p>DESENVOLVIMENTO DE SISTEMAS SOB MEDIDA E WEB SITES DE ALTA PERFORMANCE PARA O SEU CRESCIMENTO.</p>
-                
-                <div class="hero-actions">
-                    <button onclick="abrirModal()" class="btn-red">
-                        QUERO UM ORÇAMENTO JÁ <i class="bi bi-arrow-right" aria-hidden="true"></i>
-                    </button>
-                    <a href="#servicos" class="btn-yellow">
-                        CONHECER SOLUÇÕES <i class="bi bi-chevron-right" aria-hidden="true"></i>
-                    </a>
-                </div>
-            </div>
+  <div class="t-mid" aria-hidden="true"><h2>Do código<br>ao seu negócio.</h2></div>
 
-            <div class="hero-image">
-                <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?q=80&w=1000&auto=format&fit=crop" alt="Desenvolvimento de Software e Código">
-            </div>
-        </div>
-    </section>
+  <div class="t-end">
+   <span class="eyebrow">São Luís / MA · A elite do Maranhão</span>
+   <h2>Qual é a sua ideia?</h2>
+   <p>Desenvolvimento de sistemas sob medida e web sites de alta performance para o seu crescimento.</p>
+   <div class="cta">
+    <a href="#projeto" class="btn red">Quero um orçamento já →</a>
+    <a href="#servicos" class="btn gold">Conhecer soluções</a>
+   </div>
+  </div>
+ </div>
+</section>
 
-    <!-- CARDS DE SERVIÇOS SOBREPOSTOS -->
-    <section class="floating-services" id="servicos">
-        <div class="container services-grid">
-            <div class="service-card">
-                <div class="card-icon">
-                    <i class="bi bi-gear-wide-connected" aria-hidden="true"></i>
-                </div>
-                <h3>SISTEMAS SOB MEDIDA</h3>
-            </div>
+<div class="ribbon" aria-hidden="true"><div id="rib"></div></div>
 
-            <div class="service-card">
-                <div class="card-icon">
-                    <i class="bi bi-window-stack" aria-hidden="true"></i>
-                </div>
-                <h3>WEB SITES DE ALTA PERFORMANCE</h3>
-            </div>
+<section id="servicos">
+ <div class="wrap">
+  <span class="eyebrow rv">O que fazemos</span>
+  <h2 class="h2 rv">Soluções feitas sob medida</h2>
+  <div class="grid4">
+   <article class="card rv"><span class="n">01</span><h3>Sistemas web &amp; CRMs</h3><p>Gestão, dashboards, painéis e APIs construídos para a sua operação.</p></article>
+   <article class="card rv"><span class="n">02</span><h3>Websites de alta performance</h3><p>Landing pages de alta conversão que carregam rápido e vendem.</p></article>
+   <article class="card rv"><span class="n">03</span><h3>Consultoria &amp; UX/UI</h3><p>Prototipagem, redesign e identidade visual que elevam a experiência.</p></article>
+   <article class="card rv"><span class="n">04</span><h3>Automação de processos</h3><p>Integrações e rotinas automáticas para parar de repetir tarefas.</p></article>
+  </div>
+ </div>
+</section>
 
-            <div class="service-card">
-                <div class="card-icon">
-                    <i class="bi bi-search-heart" aria-hidden="true"></i>
-                </div>
-                <h3>CONSULTORIA & UX/UI</h3>
-            </div>
-        </div>
-    </section>
+<section id="processo">
+ <div class="wrap proc">
+  <div class="sticky">
+   <span class="eyebrow">Como trabalhamos</span>
+   <h2 class="h2">Do plano à entrega</h2>
+   <p>Cinco etapas claras, para você saber onde o projeto está em cada momento.</p>
+  </div>
+  <ol class="tl" id="tl">
+   <li><b>1</b><h3>Alinhamento de ideias</h3><p>Entendemos o seu negócio, o problema e o que precisa existir.</p></li>
+   <li><b>2</b><h3>Design &amp; prototipagem</h3><p>Você vê e aprova a experiência antes de qualquer linha de código.</p></li>
+   <li><b>3</b><h3>Desenvolvimento ágil</h3><p>Entregas em ciclos curtos, com acompanhamento próximo.</p></li>
+   <li><b>4</b><h3>Testes &amp; QA</h3><p>Revisão e testes para o projeto chegar sólido ao ar.</p></li>
+   <li><b>5</b><h3>Implantação &amp; suporte</h3><p>Colocamos no ar e seguimos ao seu lado depois.</p></li>
+  </ol>
+ </div>
+</section>
 
-    <!-- CONTEÚDO PRINCIPAL (PROCESSO + PROJETOS) -->
-    <section class="main-body-section" id="projetos">
-        <div class="container content-split">
-            
-            <!-- NOSSO PROCESSO (Esquerda) -->
-            <div class="process-column" id="processo">
-                <h2 class="section-title">NOSSO PROCESSO: DO PLANO À ENTREGA</h2>
-                
-                <div class="steps-row">
-                    <!-- Passo 1 -->
-                    <div class="step-item">
-                        <div class="step-icon">
-                            <i class="bi bi-lightbulb" aria-hidden="true"></i>
-                        </div>
-                        <div class="step-number">1</div>
-                        <span>ALINHAMENTO DE IDEIAS</span>
-                    </div>
+<section id="projetos">
+ <div class="wrap">
+  <span class="eyebrow rv">Portfólio ao vivo</span>
+  <h2 class="h2 rv">Projetos recentes</h2>
+  <div class="grid3">
+   <a class="proj rv" href="https://davimirandajr.github.io/ClinicaBemcrescer/" target="_blank" rel="noopener">
+    <div class="prev"><span class="status">Prévia ao vivo · Clínica Bem Crescer</span><iframe data-src="https://davimirandajr.github.io/ClinicaBemcrescer/" title="Prévia do projeto Clínica Bem Crescer" tabindex="-1"></iframe></div>
+    <div class="pi"><b>Clínica Bem Crescer</b><span>Ver projeto →</span></div>
+   </a>
+   <a class="proj rv" href="https://davimirandajr.github.io/nexusv12/portal.html?loja=vbrmqUZDPVgBD1gh6Jrusbo5HGA3" target="_blank" rel="noopener">
+    <div class="prev"><span class="status">Prévia ao vivo · SIO Veículos Catalog</span><iframe data-src="https://davimirandajr.github.io/nexusv12/portal.html?loja=vbrmqUZDPVgBD1gh6Jrusbo5HGA3" title="Prévia do projeto SIO Veículos Catalog" tabindex="-1"></iframe></div>
+    <div class="pi"><b>SIO Veículos Catalog</b><span>Ver projeto →</span></div>
+   </a>
+   <a class="proj rv" href="https://meltcookies.netlify.app" target="_blank" rel="noopener">
+    <div class="prev"><span class="status">Prévia ao vivo · Melt Cookies</span><iframe data-src="https://meltcookies.netlify.app" title="Prévia do projeto Melt Cookies" tabindex="-1"></iframe></div>
+    <div class="pi"><b>Melt Cookies</b><span>Ver projeto →</span></div>
+   </a>
+  </div>
+ </div>
+</section>
 
-                    <!-- Passo 2 -->
-                    <div class="step-item">
-                        <div class="step-icon">
-                            <i class="bi bi-layout-text-window-reverse" aria-hidden="true"></i>
-                        </div>
-                        <div class="step-number">2</div>
-                        <span>DESIGN & PROTOTIPAGEM</span>
-                    </div>
-
-                    <!-- Passo 3 -->
-                    <div class="step-item">
-                        <div class="step-icon">
-                            <i class="bi bi-code-square" aria-hidden="true"></i>
-                        </div>
-                        <div class="step-number">3</div>
-                        <span>DESENVOLVIMENTO ÁGIL</span>
-                    </div>
-
-                    <!-- Passo 4 -->
-                    <div class="step-item">
-                        <div class="step-icon">
-                            <i class="bi bi-shield-check" aria-hidden="true"></i>
-                        </div>
-                        <div class="step-number">4</div>
-                        <span>TESTES & QA</span>
-                    </div>
-
-                    <!-- Passo 5 -->
-                    <div class="step-item">
-                        <div class="step-icon">
-                            <i class="bi bi-rocket-takeoff" aria-hidden="true"></i>
-                        </div>
-                        <div class="step-number">5</div>
-                        <span>IMPLANTAÇÃO & SUPORTE</span>
-                    </div>
-                </div>
-            </div>
-
-            <!-- PROJETOS RECENTES (Direita) -->
-            <div class="projects-column">
-                <h2 class="section-title">PROJETOS RECENTES</h2>
-
-                <div class="recent-cards-grid">
-                    <!-- Case Davora -->
-                    <a href=" https://davimirandajr.github.io/ClinicaBemcrescer/" target="_blank" rel="noopener noreferrer" class="project-mockup-card">
-                        <div class="browser-header">
-                            <span class="circle red"></span>
-                            <span class="circle yellow"></span>
-                            <span class="circle green"></span>
-                        </div>
-                        <div class="mockup-preview preview-davora">
-                            <div class="preview-overlay">
-                                <span>VER PROJETO <i class="bi bi-box-arrow-up-right"></i></span>
-                            </div>
-                        </div>
-                        <div class="project-footer-label">CLINICA BEM CRESCER</div>
-                    </a>
-
-                    <!-- Case Sio / Nexus -->
-                    <a href="https://davimirandajr.github.io/nexusv12/portal.html?loja=vbrmqUZDPVgBD1gh6Jrusbo5HGA3" target="_blank" rel="noopener noreferrer" class="project-mockup-card">
-                        <div class="browser-header">
-                            <span class="circle red"></span>
-                            <span class="circle yellow"></span>
-                            <span class="circle green"></span>
-                        </div>
-                        <div class="mockup-preview preview-sio">
-                            <div class="preview-overlay">
-                                <span>VER PROJETO <i class="bi bi-box-arrow-up-right"></i></span>
-                            </div>
-                        </div>
-                        <div class="project-footer-label">SIO VEÍCULOS CATALOG</div>
-                    </a>
-
-                    <!-- Case Melt Cookies -->
-                    <a href="https://meltcookies.netlify.app" target="_blank" rel="noopener noreferrer" class="project-mockup-card">
-                        <div class="browser-header">
-                            <span class="circle red"></span>
-                            <span class="circle yellow"></span>
-                            <span class="circle green"></span>
-                        </div>
-                        <div class="mockup-preview preview-melt">
-                            <div class="preview-overlay">
-                                <span>VER PROJETO <i class="bi bi-box-arrow-up-right"></i></span>
-                            </div>
-                        </div>
-                        <div class="project-footer-label">MELT COOKIES</div>
-                    </a>
-                </div>
-            </div>
-
-        </div>
-    </section>
-
-    <!-- WHATSAPP FLOATING BUTTON -->
-    <div class="whatsapp-float">
-        <a href="https://api.whatsapp.com/send?phone=5598996122836&text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20SBMsoftware%20e%20quero%20conversar%20sobre%20um%20projeto." target="_blank" rel="noopener noreferrer" title="Falar no WhatsApp" aria-label="Contato via WhatsApp">
-            <i class="bi bi-chat-dots-fill"></i>
-            <i class="bi bi-whatsapp icon-sub"></i>
-        </a>
+<section id="projeto">
+ <div class="wrap">
+  <span class="eyebrow rv">Orçamento sem enrolação</span>
+  <h2 class="h2 rv">Monte o seu projeto</h2>
+  <p class="hint rv" style="max-width:36rem">Escolha o que você precisa e receba a conversa já com o briefing pronto no WhatsApp.</p>
+  <div class="build">
+   <div id="passos">
+    <div class="step"><h3><i>01</i> O que você precisa?</h3><div class="opts" id="tipos"></div></div>
+    <div class="step"><h3><i>02</i> O que não pode faltar?</h3><div class="chips" id="recs"></div></div>
+    <div class="step"><h3><i>03</i> Para quando?</h3><div class="chips" id="prazos"></div></div>
+    <div class="step"><h3><i>04</i> Seu nome <small class="hint">(opcional)</small></h3><input class="nome" id="nome" placeholder="Como podemos te chamar?" autocomplete="given-name"></div>
+   </div>
+   <aside class="ticket">
+    <h3>Seu briefing</h3>
+    <div class="meter"><i id="meter"></i></div>
+    <dl>
+     <dt>Serviço</dt><dd id="t-tipo" class="vazio">—</dd>
+     <dt>Recursos</dt><dd id="t-recs" class="vazio">—</dd>
+     <dt>Prazo</dt><dd id="t-prazo" class="vazio">—</dd>
+     <dt>Nome</dt><dd id="t-nome" class="vazio">—</dd>
+    </dl>
+    <div class="actions">
+     <button class="btn red" type="button" onclick="zap()">Enviar no WhatsApp →</button>
+     <button class="btn ghost" type="button" onclick="limparBriefing()">Limpar seleção</button>
     </div>
+    <p class="hint">Sem compromisso. Você ainda pode ajustar tudo na conversa.</p>
+   </aside>
+  </div>
+ </div>
+</section>
+</main>
 
-    <!-- FOOTER -->
-    <footer class="site-footer">
-        <div class="footer-accent-bar"></div>
+<footer>
+ <div class="wrap">
+  <div class="fgrid">
+   <div><div class="logo" style="color:var(--ink)">SBM<span>software</span></div><p>Desenvolvimento de software de alta performance, sistemas sob medida e identidades visuais marcantes para elevar o nível do seu negócio.</p><p class="mono" style="font-size:.8rem">São Luís / MA — A Elite do Maranhão</p></div>
+   <div><h4>Navegação</h4><ul><li><a href="#home">Início</a></li><li><a href="#servicos">Serviços</a></li><li><a href="#processo">Nosso processo</a></li><li><a href="#projetos">Projetos recentes</a></li></ul></div>
+   <div><h4>Soluções</h4><ul><li>Sistemas web &amp; CRMs</li><li>Landing pages de alta conversão</li><li>UI/UX design &amp; branding</li><li>Automação de processos</li></ul></div>
+   <div><h4>Contato</h4><ul><li><a href="https://wa.me/5598996122836">(98) 99612-2836</a></li><li><a href="mailto:Davimiranda433@gmail.com">Davimiranda433@gmail.com</a></li></ul></div>
+  </div>
+  <div class="copy">© 2026 <b>SBMsoftware</b>. Todos os direitos reservados.</div>
+ </div>
+</footer>
 
-        <div class="container footer-container">
-            <div class="footer-grid">
-                
-                <!-- Coluna 1: Marca & Descrição -->
-                <div class="footer-col brand-col">
-                    <a href="#" class="logo">
-                        <span class="logo-sbm">SBM</span><span class="logo-soft">software</span>
-                    </a>
-                    <p class="brand-desc">
-                        Desenvolvimento de software de alta performance, sistemas sob medida e identidades visuais marcantes para elevar o nível do seu negócio.
-                    </p>
-                    <div class="footer-location">
-                        <i class="bi bi-geo-alt-fill"></i> São Luís / MA — A Elite do Maranhão
-                    </div>
-                </div>
+<a class="fab" id="fab" target="_blank" rel="noopener" aria-label="Falar no WhatsApp" href="#"><svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></a>
 
-                <!-- Coluna 2: Navegação -->
-                <div class="footer-col">
-                    <h4 class="footer-title">Navegação</h4>
-                    <ul class="footer-links">
-                        <li><a href="#home">Início</a></li>
-                        <li><a href="#servicos">Serviços</a></li>
-                        <li><a href="#processo">Nosso Processo</a></li>
-                        <li><a href="#projetos">Projetos Recentes</a></li>
-                    </ul>
-                </div>
+<script>
+const WA = "5598996122836";
+const zapUrl = t => `https://api.whatsapp.com/send?phone=${WA}&text=${encodeURIComponent(t)}`;
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const REDUZ = matchMedia('(prefers-reduced-motion:reduce)').matches;
+const INTRO = "Olá! Vim pelo site da SBMsoftware e quero conversar sobre um projeto.";
+document.getElementById('fab').href = zapUrl(INTRO);
+document.getElementById('rib').innerHTML = 'Sistemas web<span>/</span>CRMs<span>/</span>Landing pages<span>/</span>UI/UX<span>/</span>Branding<span>/</span>Automação<span>/</span>'.repeat(8);
 
-                <!-- Coluna 3: Serviços -->
-                <div class="footer-col">
-                    <h4 class="footer-title">Soluções</h4>
-                    <ul class="footer-links">
-                        <li><a href="javascript:void(0)" onclick="abrirModal()">Sistemas Web & CRMs</a></li>
-                        <li><a href="javascript:void(0)" onclick="abrirModal()">Landing Pages de Alta Conversão</a></li>
-                        <li><a href="javascript:void(0)" onclick="abrirModal()">UI/UX Design & Branding</a></li>
-                        <li><a href="javascript:void(0)" onclick="abrirModal()">Automação de Processos</a></li>
-                    </ul>
-                </div>
+/* ===== brilho que segue o mouse nos cards ===== */
+document.querySelectorAll('.card').forEach(c => c.addEventListener('pointermove', e => {
+ const r = c.getBoundingClientRect();
+ c.style.setProperty('--x', (e.clientX - r.left) + 'px');
+ c.style.setProperty('--y', (e.clientY - r.top) + 'px');
+}));
 
-                <!-- Coluna 4: Contato -->
-                <div class="footer-col">
-                    <h4 class="footer-title">Contato</h4>
-                    <div class="footer-contact-item">
-                        <span class="contact-label">WhatsApp / Telefone:</span>
-                        <a href="https://wa.me/5598996122836" target="_blank" class="contact-value highlight">(98) 99612-2836</a>
-                    </div>
-                    <div class="footer-contact-item">
-                        <span class="contact-label">E-mail:</span>
-                        <a href="mailto:contato@sbmsoftware.com.br" class="contact-value">Davimiranda433@gmail.com</a>
-                    </div>
-                </div>
+/* ===== aparecer ao rolar ===== */
+const io = new IntersectionObserver(es => es.forEach(e => {
+ if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+}), { threshold: .15 });
+document.querySelectorAll('.rv').forEach((el, i) => {
+ el.style.transitionDelay = (i % 4) * 80 + 'ms';
+ io.observe(el);
+});
 
-            </div>
+/* ===== linha do processo acompanha a rolagem ===== */
+(function(){
+ const tl = document.getElementById('tl'), li = [...tl.querySelectorAll('li')];
+ function up(){
+  const r = tl.getBoundingClientRect();
+  const p = clamp((innerHeight * .62 - r.top) / r.height);
+  tl.style.setProperty('--tp', p.toFixed(3));
+  li.forEach((s, i) => s.classList.toggle('on', p >= (i + .12) / li.length));
+ }
+ addEventListener('scroll', up, { passive: true });
+ addEventListener('resize', up);
+ up();
+})();
 
-            <!-- Linha Inferior de Direitos Autorais -->
-            <div class="footer-bottom">
-                <p>&copy; 2026 <strong>SBMsoftware</strong>. Todos os direitos reservados.</p>
-                <p class="footer-credits">Desenvolvido com excelência técnica e design moderno.</p>
-            </div>
-        </div>
-    </footer>
+/* ===== prévias ao vivo dos projetos ===== */
+(function(){
+ const prevs = [...document.querySelectorAll('.prev')];
+ const fit = () => prevs.forEach(p => {
+  const f = p.querySelector('iframe');
+  if (f) f.style.transform = `scale(${p.clientWidth / 1280})`;
+ });
+ addEventListener('resize', fit);
+ fit();
 
-    <!-- MODAL DE SOLICITAÇÃO DE ORÇAMENTO (Posicionado corretamente antes do </body>) -->
-    <div id="orcamentoModal" class="modal-overlay">
-        <div class="modal-card">
-            <button class="modal-close" onclick="fecharModal()">&times;</button>
-            
-            <div class="modal-header">
-                <h3>Solicitar Orçamento</h3>
-                <p>Selecione o serviço ideal para o seu projeto e fale direto no WhatsApp:</p>
-            </div>
+ const lo = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return;
+  const f = e.target.querySelector('iframe');
+  const stEl = e.target.querySelector('.status');
+  if (!f || !f.dataset.src) return;
+  f.onload = () => {
+   try {
+    if (f.contentDocument && f.contentDocument.body && f.contentDocument.body.innerHTML.trim() === '') return;
+   } catch (_) {}
+   f.classList.add('ok');
+   if (stEl) stEl.style.opacity = '0';
+  };
+  f.onerror = () => {
+   f.remove();
+   if (stEl) stEl.textContent = 'Clique no card para abrir ao vivo';
+  };
+  f.src = f.dataset.src;
+  lo.unobserve(e.target);
+ }), { rootMargin: '200px' });
+ prevs.forEach(p => lo.observe(p));
+})();
 
-            <form id="formOrcamento" onsubmit="enviarParaWhatsApp(event)">
-                <div class="services-options">
-                    <label class="option-card">
-                        <input type="radio" name="servico" value="Sistemas Sob Medida & CRMs" checked>
-                        <div class="option-content">
-                            <span class="option-icon">⚙️</span>
-                            <div class="option-info">
-                                <strong>Sistema Sob Medida / CRM</strong>
-                                <small>Sistemas web, gestão, dashboards e APIs</small>
-                            </div>
-                        </div>
-                    </label>
+/* ===== montador de projeto ===== */
+const T = {
+ sistema:   { i:'⚙️', n:'Sistema sob medida / CRM',  d:'Sistemas web, gestão, dashboards e APIs', r:['Login e permissões','Painel administrativo','Dashboards e relatórios','Integração com WhatsApp','Pagamentos online','API para aplicativo'] },
+ site:      { i:'🚀', n:'Landing page / Website',     d:'Páginas de alta conversão e performance', r:['Design exclusivo','Formulário que chama no WhatsApp','Catálogo de produtos','SEO básico','Blog ou conteúdo','Animações interativas'] },
+ uiux:      { i:'🎨', n:'UI/UX & Branding',           d:'Prototipagem, redesign e experiência',    r:['Redesign de site ou sistema','Protótipo navegável','Identidade visual','Design system','Pesquisa com usuários'] },
+ automacao: { i:'🤖', n:'Automação de processos',     d:'Integrações e rotinas automáticas',       r:['Integração entre sistemas','Rotinas automáticas','Relatórios automáticos','Avisos por WhatsApp ou e-mail','Planilhas virando sistema'] }
+};
+const PRAZOS = ['O mais rápido possível','Em até 1 mês','De 1 a 3 meses','Sem pressa, ainda planejando'];
+const st = { tipo:'', rec:new Set(), prazo:'', nome:'' };
+const $ = id => document.getElementById(id);
+const pill = (cls, attr, val, pressed, html) => `<button type="button" class="${cls}" data-${attr}="${val}" aria-pressed="${pressed}">${html}</button>`;
 
-                    <label class="option-card">
-                        <input type="radio" name="servico" value="Landing Page ou Web Site">
-                        <div class="option-content">
-                            <span class="option-icon">🚀</span>
-                            <div class="option-info">
-                                <strong>Landing Page / Website</strong>
-                                <small>Páginas de alta conversão e alta performance</small>
-                            </div>
-                        </div>
-                    </label>
+function desenharBriefing(){
+ $('tipos').innerHTML = Object.entries(T).map(([k, t]) => pill('opt', 'tipo', k, st.tipo === k, `<b>${t.i} ${t.n}</b><small>${t.d}</small>`)).join('');
+ $('recs').innerHTML = st.tipo ? T[st.tipo].r.map(r => pill('chip', 'rec', r, st.rec.has(r), r)).join('') : '<p class="hint">Escolha o serviço acima para ver as opções.</p>';
+ $('prazos').innerHTML = PRAZOS.map(p => pill('chip', 'prazo', p, st.prazo === p, p)).join('');
+ const set = (id, v) => { const e = $(id); e.textContent = v || '—'; e.classList.toggle('vazio', !v); };
+ set('t-tipo', st.tipo && T[st.tipo].n);
+ set('t-recs', [...st.rec].join(', '));
+ set('t-prazo', st.prazo);
+ set('t-nome', st.nome.trim());
+ $('meter').style.width = ([st.tipo, st.rec.size, st.prazo].filter(Boolean).length / 3 * 100) + '%';
+}
 
-                    <label class="option-card">
-                        <input type="radio" name="servico" value="Consultoria & UI/UX Design">
-                        <div class="option-content">
-                            <span class="option-icon">🎨</span>
-                            <div class="option-info">
-                                <strong>UI/UX & Branding</strong>
-                                <small>Prototipagem, redesign e experiência do usuário</small>
-                            </div>
-                        </div>
-                    </label>
-                </div>
+function limparBriefing(){
+ st.tipo = '';
+ st.rec.clear();
+ st.prazo = '';
+ st.nome = '';
+ $('nome').value = '';
+ desenharBriefing();
+}
 
-                <div class="form-group">
-                    <label for="nomeCliente">Seu Nome (opcional):</label>
-                    <input type="text" id="nomeCliente" placeholder="Ex: João Silva">
-                </div>
+$('passos').addEventListener('click', e => {
+ const b = e.target.closest('button'); if (!b) return;
+ if (b.dataset.tipo){ if (st.tipo !== b.dataset.tipo){ st.tipo = b.dataset.tipo; st.rec.clear(); } }
+ else if (b.dataset.rec){ st.rec.has(b.dataset.rec) ? st.rec.delete(b.dataset.rec) : st.rec.add(b.dataset.rec); }
+ else if (b.dataset.prazo){ st.prazo = st.prazo === b.dataset.prazo ? '' : b.dataset.prazo; }
+ desenharBriefing();
+});
+$('nome').addEventListener('input', e => { st.nome = e.target.value; desenharBriefing(); });
 
-                <button type="submit" class="btn-modal-submit">
-                    Avançar no WhatsApp →
-                </button>
-            </form>
-        </div>
-    </div>
+function zap(){
+ let t = INTRO;
+ if (st.tipo || st.prazo || st.rec.size || st.nome.trim()){
+  t += '\n';
+  if (st.tipo) t += `\n*Serviço:* ${T[st.tipo].n}`;
+  if (st.rec.size) t += `\n*Recursos:* ${[...st.rec].join(', ')}`;
+  if (st.prazo) t += `\n*Prazo:* ${st.prazo}`;
+  if (st.nome.trim()) t += `\n*Nome:* ${st.nome.trim()}`;
+ }
+ window.open(zapUrl(t), '_blank', 'noopener');
+}
+desenharBriefing();
 
-    <!-- SCRIPT DE FUNCIONAMENTO DO MODAL -->
-    <script>
-        function abrirModal() {
-            document.getElementById('orcamentoModal').classList.add('active');
-        }
+/* ===== ABERTURA: frames controlados pela rolagem ===== */
+(function(){
+ const TOTAL = 82;
+ const PASTA_FRAMES = 'sbmframes';
+ const EXTENSAO = 'png';
+ const FIM = .84;
+ const run = document.querySelector('[data-run]');
+ const tela = document.getElementById('tela');
+ const ctx = tela.getContext('2d');
+ const tri = (p, a, b, c, d) => clamp((p - a) / (b - a)) * (1 - clamp((p - c) / (d - c)));
 
-        function fecharModal() {
-            document.getElementById('orcamentoModal').classList.remove('active');
-        }
+ const url = i => `${PASTA_FRAMES}/frame${String(i).padStart(2, '0')}.${EXTENSAO}`;
 
-        // Fecha o modal se clicar na área externa escura
-        window.onclick = function(event) {
-            const modal = document.getElementById('orcamentoModal');
-            if (event.target === modal) {
-                fecharModal();
-            }
-        }
+ if (REDUZ){
+  const im = new Image();
+  im.onload = () => {
+   tela.width = im.naturalWidth;
+   tela.height = im.naturalHeight;
+   ctx.drawImage(im, 0, 0);
+  };
+  im.src = url(TOTAL);
+  run.classList.add('fim');
+  return;
+ }
 
-        // Envia os dados formatados direto para o WhatsApp
-        function enviarParaWhatsApp(event) {
-            event.preventDefault();
-            
-            const telefone = "5598996122836";
-            const servicoSelecionado = document.querySelector('input[name="servico"]:checked').value;
-            const nomeCliente = document.getElementById('nomeCliente').value.trim();
+ const frames = new Array(TOTAL).fill(null);
+ let alvo = 0, atual = 0, ultimo = -1, rodando = false;
+ const idxAtual = () => clamp(Math.round(clamp(atual / FIM) * (TOTAL - 1)), 0, TOTAL - 1);
 
-            let mensagem = `Olá! Gostaria de solicitar um orçamento para:\n📌 *${servicoSelecionado}*`;
-            
-            if (nomeCliente !== "") {
-                mensagem += `\n\nMeu nome é: *${nomeCliente}*`;
-            }
+ const ok = im => im && im.complete && im.naturalWidth > 0;
+ function acharFrame(idx){
+  if (ok(frames[idx])) return frames[idx];
+  for (let d = 1; d < TOTAL; d++){
+   if (ok(frames[idx - d])) return frames[idx - d];
+   if (ok(frames[idx + d])) return frames[idx + d];
+  }
+  return null;
+ }
 
-            const url = `https://wa.me/${telefone}?text=${encodeURIComponent(mensagem)}`;
-            window.open(url, '_blank');
-            fecharModal();
-        }
-    </script>
+ function pintarFrame(idx){
+  const im = acharFrame(idx);
+  if (!im) return;
+  if (tela.width !== im.naturalWidth || tela.height !== im.naturalHeight){
+   tela.width = im.naturalWidth;
+   tela.height = im.naturalHeight;
+  }
+  ctx.drawImage(im, 0, 0);
+  ultimo = idx;
+ }
+
+ for (let i = 0; i < TOTAL; i++){
+  const im = new Image();
+  im.decoding = 'async';
+  im.onload = () => {
+   frames[i] = im;
+   if (i === idxAtual() || ultimo === -1) pintarFrame(idxAtual());
+  };
+  im.onerror = () => {
+   frames[i] = false;
+  };
+  im.src = url(i + 1);
+ }
+
+ function medir(){
+  const b = run.getBoundingClientRect();
+  alvo = clamp(-b.top / Math.max(1, b.height - innerHeight));
+  run.classList.toggle('fim', alvo >= .88);
+ }
+
+ function passo(){
+  atual += (alvo - atual) * .2;
+  if (Math.abs(alvo - atual) < .0005) atual = alvo;
+  run.style.setProperty('--p', atual.toFixed(4));
+  run.style.setProperty('--t1', (1 - clamp(atual / .16)).toFixed(3));
+  run.style.setProperty('--t2', tri(atual, .42, .5, .62, .72).toFixed(3));
+  run.style.setProperty('--t3', clamp((atual - .84) / .1).toFixed(3));
+  const i = idxAtual();
+  if (i !== ultimo) pintarFrame(i);
+  if (atual !== alvo) requestAnimationFrame(passo);
+  else rodando = false;
+ }
+
+ const mover = () => {
+  medir();
+  if (!rodando){ rodando = true; requestAnimationFrame(passo); }
+ };
+ addEventListener('scroll', mover, { passive: true });
+ addEventListener('resize', mover);
+ mover();
+})();
+</script>
 </body>
 </html>
